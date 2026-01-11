@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Access Control | SecureGuard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo"></div>
+            <div class="brand-name">SecureGuard</div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-item">
+                <a href="index.html" class="nav-link active">
+                    <span class="nav-icon" id="dashboard-icon"></span>
+                    Dashboard
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="incident_management.html" class="nav-link active">
+                    <span class="nav-icon" id="incidents-icon"></span>
+                    Incident Management
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="compliance.html" class="nav-link active">
+                    <span class="nav-icon" id="compliance-icon"></span>
+                    Compliance & Reporting
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="user_access.html" class="nav-link active">
+                    <span class="nav-icon" id="users-icon"></span>
+                    User Access Control
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="settings.html" class="nav-link active">
+                    <span class="nav-icon" id="settings-icon"></span>
+                    Settings
+                </a>
+            </div>
+        </nav>
+
+        <div class="theme-toggle">
+            <span class="theme-toggle-label">Dark Mode</span>
+            <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+        <header class="header"></header>
+
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">User Access Control</h2>
+                <button class="btn btn-primary">Add User</button>
+            </div>
+
+            <h3>User Roles</h3>
+            <div class="roles-list">
+                <div class="role-card">
+                    <div class="role-details">
+                        <div class="role-title">Administrator</div>
+                        <div class="role-description">Full system access</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm">Edit</button>
+                </div>
+            </div>
+
+            <h3>Active Users</h3>
+            <table class="incident-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Admin User</td>
+                    <td>admin@secureguard.com</td>
+                    <td>Administrator</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td><button class="btn btn-outline btn-sm">Edit</button></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+<script src="src/js/theme.js"></script>
+<script type="module" src="src/js/icons.js"></script>
+<script type="module" src="src/js/main.js"></script>
+
+</body>
+</html>

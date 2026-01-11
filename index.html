@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Monitoring & Incident Response System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo" id="brand-logo"></div>
+                <div class="brand-name">SecureGuard</div>
+            </div>
+
+            <nav class="nav">
+                <div class="nav-item">
+                    <a href="index.html" class="nav-link active" data-view="dashboard">
+                        <span class="nav-icon" id="dashboard-icon"></span>
+                        Dashboard
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="incident_management.html" class="nav-link active" data-view="incident">
+                        <span class="nav-icon" id="incidents-icon"></span>
+                        Incident Management
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="compliance.html" class="nav-link active" data-view="compliance">
+                        <span class="nav-icon" id="compliance-icon"></span>
+                        Compliance & Reporting
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="user_access.html" class="nav-link active" data-view="user-access">
+                        <span class="nav-icon" id="users-icon"></span>
+                        User Access Control
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="settings.html" class="nav-link active">
+                        <span class="nav-icon" id="settings-icon"></span>
+                        Settings
+                    </a>
+                </div>
+            </nav>
+
+            <div class="theme-toggle">
+                <span class="theme-toggle-label">Dark Mode</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header with search and profile -->
+            <header class="header">
+                <div class="search-bar">
+                    <span id="search-icon"></span>
+                    <input type="text" class="search-input" placeholder="Search incidents, reports, users...">
+                </div>
+
+                <div class="user-profile">
+                    <span id="notification-icon"></span>
+                    <img src="https://same-assets.com/placeholder-person.jpg" alt="User Avatar" class="user-avatar">
+                    <span>Admin User</span>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view">
+                <!-- Security Overview Cards -->
+                <div class="dashboard-grid">
+                    <div class="card metric-card">
+                        <div id="shield-icon"></div>
+                        <div class="metric-value" id="security-score">78</div>
+                        <div class="metric-label">Security Score</div>
+                    </div>
+
+                    <div class="card metric-card">
+                        <div id="threat-icon"></div>
+                        <div class="metric-value" id="active-threats">12</div>
+                        <div class="metric-label">Active Threats</div>
+                    </div>
+
+                    <div class="card metric-card">
+                        <div id="lock-icon"></div>
+                        <div class="metric-value" id="vulnerabilities">38</div>
+                        <div class="metric-label">Vulnerabilities</div>
+                    </div>
+
+                    <div class="card metric-card">
+                        <div id="compliance-check-icon"></div>
+                        <div class="metric-value" id="compliance-score">92%</div>
+                        <div class="metric-label">Compliance Score</div>
+                    </div>
+                </div>
+
+                <!-- Threat Activity Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Threat Activity</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-outline filter-btn" data-filter="24h">24h</button>
+                            <button class="btn btn-outline filter-btn" data-filter="7d">7d</button>
+                            <button class="btn btn-outline filter-btn" data-filter="30d">30d</button>
+                        </div>
+                    </div>
+                    <div class="chart-container" id="threat-activity-chart"></div>
+                </div>
+
+                <!-- Recent Incidents -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Security Incidents</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-primary">
+                                <span id="plus-icon"></span>
+                                New Incident
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="incident-tabs">
+                        <div class="tab active" data-status="all">All</div>
+                        <div class="tab" data-status="new">New</div>
+                        <div class="tab" data-status="investigating">Investigating</div>
+                        <div class="tab" data-status="mitigated">Mitigated</div>
+                        <div class="tab" data-status="remediated">Remediated</div>
+                    </div>
+
+                    <table class="incident-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Severity</th>
+                                <th>Time</th>
+                                <th>Source</th>
+                                <th>Assignee</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Incident rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Bottom Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Vulnerability Distribution -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Vulnerability Distribution</h2>
+                        </div>
+                        <div class="chart-container" id="vulnerability-chart"></div>
+                    </div>
+
+                    <!-- Network Traffic -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Network Traffic</h2>
+                        </div>
+                        <div class="chart-container" id="network-traffic-chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Incident Management View (Hidden by default) -->
+            <section id="incident-view" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Incident Management</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-primary">
+                                <span id="plus-icon-2"></span>
+                                Create Incident
+                            </button>
+                            <button class="btn btn-outline">
+                                <span id="filter-icon"></span>
+                                Filter
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="incident-tabs">
+                        <div class="tab active">All Incidents</div>
+                        <div class="tab">Critical</div>
+                        <div class="tab">Warning</div>
+                        <div class="tab">Info</div>
+                        <div class="tab">Resolved</div>
+                    </div>
+
+                    <table class="incident-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Source</th>
+                                <th>Assignee</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Full incident list will be here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Compliance & Reporting View (Hidden by default) -->
+            <section id="compliance-view" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Compliance & Reporting</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-outline">
+                                <span id="download-icon"></span>
+                                Export Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Regulatory Compliance Status</h3>
+
+                        <div class="compliance-grid">
+                            <div class="compliance-item">
+                                <div class="compliance-header">
+                                    <h4>GDPR</h4>
+                                    <span class="badge badge-success">Compliant</span>
+                                </div>
+                                <div class="compliance-bar">
+                                    <div class="compliance-fill" style="width: 98%"></div>
+                                </div>
+                                <div class="compliance-meta">Last audit: Apr 15, 2025</div>
+                            </div>
+
+                            <div class="compliance-item">
+                                <div class="compliance-header">
+                                    <h4>HIPAA</h4>
+                                    <span class="badge badge-success">Compliant</span>
+                                </div>
+                                <div class="compliance-bar">
+                                    <div class="compliance-fill" style="width: 95%"></div>
+                                </div>
+                                <div class="compliance-meta">Last audit: Apr 10, 2025</div>
+                            </div>
+
+                            <div class="compliance-item">
+                                <div class="compliance-header">
+                                    <h4>SOC 2</h4>
+                                    <span class="badge badge-warning">Review Required</span>
+                                </div>
+                                <div class="compliance-bar">
+                                    <div class="compliance-fill" style="width: 82%"></div>
+                                </div>
+                                <div class="compliance-meta">Last audit: Mar 22, 2025</div>
+                            </div>
+
+                            <div class="compliance-item">
+                                <div class="compliance-header">
+                                    <h4>PCI DSS</h4>
+                                    <span class="badge badge-success">Compliant</span>
+                                </div>
+                                <div class="compliance-bar">
+                                    <div class="compliance-fill" style="width: 100%"></div>
+                                </div>
+                                <div class="compliance-meta">Last audit: Apr 5, 2025</div>
+                            </div>
+                        </div>
+
+                        <h3>Available Reports</h3>
+                        <div class="reports-list">
+                            <div class="report-card">
+                                <div id="report-icon-1"></div>
+                                <div class="report-details">
+                                    <div class="report-title">Monthly Security Summary</div>
+                                    <div class="report-meta">Generated: Apr 1, 2025</div>
+                                </div>
+                                <button class="btn btn-outline">Download</button>
+                            </div>
+
+                            <div class="report-card">
+                                <div id="report-icon-2"></div>
+                                <div class="report-details">
+                                    <div class="report-title">Incident Response Metrics</div>
+                                    <div class="report-meta">Generated: Apr 15, 2025</div>
+                                </div>
+                                <button class="btn btn-outline">Download</button>
+                            </div>
+
+                            <div class="report-card">
+                                <div id="report-icon-3"></div>
+                                <div class="report-details">
+                                    <div class="report-title">Vulnerability Assessment</div>
+                                    <div class="report-meta">Generated: Apr 10, 2025</div>
+                                </div>
+                                <button class="btn btn-outline">Download</button>
+                            </div>
+
+                            <div class="report-card">
+                                <div id="report-icon-4"></div>
+                                <div class="report-details">
+                                    <div class="report-title">Compliance Audit Log</div>
+                                    <div class="report-meta">Generated: Apr 5, 2025</div>
+                                </div>
+                                <button class="btn btn-outline">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Access Control View (Hidden by default) -->
+            <section id="user-access-view" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">User Access Control</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-primary">
+                                <span id="plus-icon-3"></span>
+                                Add User
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-content">
+                        <h3>User Roles</h3>
+
+                        <div class="roles-list">
+                            <div class="role-card">
+                                <div class="role-details">
+                                    <div class="role-title">Administrator</div>
+                                    <div class="role-description">Full system access and control</div>
+                                </div>
+                                <div class="role-actions">
+                                    <button class="btn btn-outline btn-sm">Edit</button>
+                                </div>
+                            </div>
+
+                            <div class="role-card">
+                                <div class="role-details">
+                                    <div class="role-title">Security Analyst</div>
+                                    <div class="role-description">View security data and manage incidents</div>
+                                </div>
+                                <div class="role-actions">
+                                    <button class="btn btn-outline btn-sm">Edit</button>
+                                </div>
+                            </div>
+
+                            <div class="role-card">
+                                <div class="role-details">
+                                    <div class="role-title">Compliance Officer</div>
+                                    <div class="role-description">Generate reports and assess compliance</div>
+                                </div>
+                                <div class="role-actions">
+                                    <button class="btn btn-outline btn-sm">Edit</button>
+                                </div>
+                            </div>
+
+                            <div class="role-card">
+                                <div class="role-details">
+                                    <div class="role-title">Auditor</div>
+                                    <div class="role-description">Read-only access to security and compliance data</div>
+                                </div>
+                                <div class="role-actions">
+                                    <button class="btn btn-outline btn-sm">Edit</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>Active Users</h3>
+                        <table class="incident-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Last Active</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Sarah Chen</td>
+                                    <td>schen@example.com</td>
+                                    <td>Administrator</td>
+                                    <td>Apr 20, 2025</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Mike Johnson</td>
+                                    <td>mjohnson@example.com</td>
+                                    <td>Security Analyst</td>
+                                    <td>Apr 19, 2025</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Alex Wong</td>
+                                    <td>awong@example.com</td>
+                                    <td>Compliance Officer</td>
+                                    <td>Apr 18, 2025</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Jamie Lee</td>
+                                    <td>jlee@example.com</td>
+                                    <td>Auditor</td>
+                                    <td>Apr 15, 2025</td>
+                                    <td><span class="badge badge-warning">Inactive</span></td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">Edit</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="src/main.ts"></script>
+
+    <script type="module" src="src/js/icons.js"></script>
+    <script type="module" src="src/js/main.js"></script>
+
+    <script src="src/js/theme.js"></script>
+    
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance & Reporting | SecureGuard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+
+<body>
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo"></div>
+            <div class="brand-name">SecureGuard</div>
+        </div>
+
+        <!-- UPDATED NAV -->
+        <nav class="nav">
+            <div class="nav-item">
+                <a href="index.html" class="nav-link active">
+                    <span class="nav-icon" id="dashboard-icon"></span>
+                    Dashboard
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="incident_management.html" class="nav-link active">
+                    <span class="nav-icon" id="incidents-icon"></span>
+                    Incident Management
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="compliance.html" class="nav-link active">
+                    <span class="nav-icon" id="compliance-icon"></span>
+                    Compliance & Reporting
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="user_access.html" class="nav-link active">
+                    <span class="nav-icon" id="users-icon"></span>
+                    User Access Control
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="settings.html" class="nav-link active">
+                    <span class="nav-icon" id="settings-icon"></span>
+                    Settings
+                </a>
+            </div>
+        </nav>
+
+        <div class="theme-toggle">
+            <span class="theme-toggle-label">Dark Mode</span>
+            <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <input class="search-input" placeholder="Search incidents, reports, users..." />
+            </div>
+
+            <div class="user-profile">
+                <span id="notification-icon"></span>
+                <span class="user-name">Admin User</span>
+            </div>
+        </header>
+
+        <!-- Compliance Section -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">Compliance & Reporting</h2>
+                <button class="btn btn-outline">
+                    <span id="download-icon"></span>
+                    Export Report
+                </button>
+            </div>
+
+            <h3>Regulatory Compliance Status</h3>
+
+            <div class="compliance-grid">
+
+                <!-- GDPR -->
+                <div class="compliance-item">
+                    <div class="compliance-header">
+                        <h4>GDPR</h4>
+                        <span class="badge badge-success">Compliant</span>
+                    </div>
+                    <div class="compliance-bar">
+                        <div class="compliance-fill" style="width:98%"></div>
+                    </div>
+                    <div class="compliance-meta">Last audit: Apr 15, 2025</div>
+                </div>
+
+                <!-- HIPAA -->
+                <div class="compliance-item">
+                    <div class="compliance-header">
+                        <h4>HIPAA</h4>
+                        <span class="badge badge-success">Compliant</span>
+                    </div>
+                    <div class="compliance-bar">
+                        <div class="compliance-fill" style="width:95%"></div>
+                    </div>
+                    <div class="compliance-meta">Last audit: Apr 10, 2025</div>
+                </div>
+
+                <!-- SOC 2 -->
+                <div class="compliance-item">
+                    <div class="compliance-header">
+                        <h4>SOC 2</h4>
+                        <span class="badge badge-warning">Review Required</span>
+                    </div>
+                    <div class="compliance-bar">
+                        <div class="compliance-fill warning" style="width:82%"></div>
+                    </div>
+                    <div class="compliance-meta">Last audit: Mar 22, 2025</div>
+                </div>
+
+                <!-- PCI DSS -->
+                <div class="compliance-item">
+                    <div class="compliance-header">
+                        <h4>PCI DSS</h4>
+                        <span class="badge badge-success">Compliant</span>
+                    </div>
+                    <div class="compliance-bar">
+                        <div class="compliance-fill" style="width:100%"></div>
+                    </div>
+                    <div class="compliance-meta">Last audit: Apr 5, 2025</div>
+                </div>
+
+            </div>
+
+            <h3>Available Reports</h3>
+
+            <div class="reports-list">
+                <div class="report-card">
+                    <span id="report-icon-1"></span>
+                    <div class="report-details">
+                        <div class="report-title">Monthly Security Summary</div>
+                        <div class="report-meta">Generated: Apr 1, 2025</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm">Download</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script type="module" src="src/js/icons.js"></script>
+<script type="module" src="src/js/main.js"></script>
+
+<script src="src/js/theme.js"></script>
+
+
+</body>
+</html>

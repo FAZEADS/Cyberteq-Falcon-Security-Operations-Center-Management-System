@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | SecureGuard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo"></div>
+            <div class="brand-name">SecureGuard</div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-item">
+                <a href="index.html" class="nav-link active">
+                    <span class="nav-icon" id="dashboard-icon"></span>
+                    Dashboard
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="incident_management.html" class="nav-link active">
+                    <span class="nav-icon" id="incidents-icon"></span>
+                    Incident Management
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="compliance.html" class="nav-link active">
+                    <span class="nav-icon" id="compliance-icon"></span>
+                    Compliance & Reporting
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="user_access.html" class="nav-link active">
+                    <span class="nav-icon" id="users-icon"></span>
+                    User Access Control
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="settings.html" class="nav-link active">
+                    <span class="nav-icon" id="settings-icon"></span>
+                    Settings
+                </a>
+            </div>
+        </nav>
+
+        <div class="theme-toggle">
+            <span class="theme-toggle-label">Dark Mode</span>
+            <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+        <header class="header"></header>
+
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">System Settings</h2>
+            </div>
+
+            <div class="card-content">
+                <div class="setting-item">
+                    <h4>Dark Mode</h4>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <h4>Email Notifications</h4>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <h4>System Alerts</h4>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="src/js/theme.js"></script>
+<script type="module" src="src/js/icons.js"></script>
+<script type="module" src="src/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Management | SecureGuard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo"></div>
+            <div class="brand-name">SecureGuard</div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-item">
+                <a href="index.html" class="nav-link active">
+                    <span class="nav-icon" id="dashboard-icon"></span>
+                    Dashboard
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="incident-management.html" class="nav-link active">
+                    <span class="nav-icon" id="incidents-icon"></span>
+                    Incident Management
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="compliance.html" class="nav-link active">
+                    <span class="nav-icon" id="compliance-icon"></span>
+                    Compliance & Reporting
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="user-access.html" class="nav-link active">
+                    <span class="nav-icon" id="users-icon"></span>
+                    User Access Control
+                </a>
+            </div>
+
+            <div class="nav-item">
+                <a href="settings.html" class="nav-link active">
+                    <span class="nav-icon" id="settings-icon"></span>
+                    Settings
+                </a>
+            </div>
+        </nav>
+
+        <div class="theme-toggle">
+            <span class="theme-toggle-label">Dark Mode</span>
+            <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search incidents...">
+            </div>
+        </header>
+
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">Incident Management</h2>
+                <div class="card-actions">
+                    <button class="btn btn-primary">Create Incident</button>
+                    <button class="btn btn-outline">Filter</button>
+                </div>
+            </div>
+
+            <div class="incident-tabs">
+                <div class="tab active">All</div>
+                <div class="tab">Critical</div>
+                <div class="tab">Warning</div>
+                <div class="tab">Resolved</div>
+            </div>
+
+            <table class="incident-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Assignee</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>#INC-1021</td>
+                    <td>Unauthorized Login Attempt</td>
+                    <td>High</td>
+                    <td>Investigating</td>
+                    <td>Apr 21, 2025</td>
+                    <td>Admin</td>
+                    <td><button class="btn btn-outline btn-sm">View</button></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+<script src="src/js/theme.js"></script>
+<script type="module" src="src/js/icons.js"></script>
+<script type="module" src="src/js/main.js"></script>
+
+</body>
+</html>
